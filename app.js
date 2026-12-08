@@ -28,6 +28,14 @@ app.get('/api/health', (_req, res) => res.json({ success: true, status: 'ok' }))
 
 app.use('/api', apiLimiter);
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    data: "Welcome to Vantora",
+    status: 200
+  });
+});
+
 // CSRF defence in depth for cookie auth: state changing requests must carry a custom header,
 // which browsers will not send cross-site without a CORS preflight (blocked by the allow-list above).
 app.use('/api', (req, _res, next) => {
