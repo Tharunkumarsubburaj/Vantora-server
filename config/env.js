@@ -14,7 +14,8 @@ if (isProd && process.env.JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
-const sameSite = (process.env.COOKIE_SAMESITE || 'lax').toLowerCase();
+const sameSite = (process.env.NODE_ENV === 'production' ? 'none' : 'lax').toLowerCase();
+
 
 module.exports = {
   isProd,
